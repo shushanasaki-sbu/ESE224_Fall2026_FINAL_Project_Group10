@@ -1,6 +1,6 @@
 // DroneTree.cpp
 // ESE 224 Fall 2026 Final Project (Part II) starter code
-// Team members: TODO
+// Team members: Katie Ni, Yangzoom Lama
 //
 // Write every operation recursively using the private helpers (Section 6).
 // The tree does NOT own the units: delete tree nodes only, never node->unit.
@@ -15,7 +15,11 @@ DroneTree::~DroneTree() { destroy(root); }
 
 void DroneTree::destroy(TreeNode* node)
 {
-    // TODO: delete every node (post-order)
+    if (node) {
+        destroy(node->left);
+        destroy(node->right);
+        delete node;
+    }
 }
 
 bool DroneTree::insert(DeliveryUnit* u)
@@ -27,7 +31,19 @@ bool DroneTree::insert(DeliveryUnit* u)
 bool DroneTree::insertHelper(TreeNode*& node, DeliveryUnit* u)
 {
     // TODO: smaller IDs left, larger right; false on a duplicate
-    return false;
+    if (node == nullptr) {
+        node = new TreeNode{u, nullptr, nullptr};
+        return true;
+    }
+    if (u->getID() == node->unit->getID()) {
+        return false;
+    }
+    if (u->getID() < node->unit->getID()) {
+        return insertHelper(node->left, u);
+    } 
+    else {
+        return insertHelper(node->right, u);
+    }
 }
 
 DeliveryUnit* DroneTree::search(int id, int& comparisons) const
@@ -39,7 +55,19 @@ DeliveryUnit* DroneTree::search(int id, int& comparisons) const
 DeliveryUnit* DroneTree::searchHelper(TreeNode* node, int id, int& comparisons) const
 {
     // TODO: one comparison per node examined
-    return nullptr;
+    if (node == nullptr) {
+        return nullptr;
+    }
+    comparisons++;
+    if (id == node->unit->getID()) {
+        return node->unit;
+    }
+    if (id < node->unit->getID()) {
+        return searchHelper(node->left, id, comparisons);
+    } 
+    else {
+        return searchHelper(node->right, id, comparisons);
+    }
 }
 
 bool DroneTree::remove(int id)
@@ -51,7 +79,38 @@ bool DroneTree::remove(int id)
 bool DroneTree::removeHelper(TreeNode*& node, int id)
 {
     // TODO: three cases; two children -> in-order successor
-    return false;
+    if (node == nullptr) {
+        return false;
+    }
+    if (id < node->unit->getID()) {
+        return removeHelper(node->left, id);
+    }
+    else if (id > node->unit->getID()) {
+        return removeHelper(node->right, id);
+    }
+    //target node reached
+    else {
+        if (node->left == nullptr) {        //no left child
+            TreeNode* temp = node;
+            node = node->right;
+            delete temp;
+            return true;
+        }
+        else if (node->right == nullptr) {  //no right child
+            TreeNode* temp = node;
+            node = node->left;
+            delete temp;
+            return true;
+        }
+        else {    //two children, replace with in-order successor
+            TreeNode* temp = node->right;
+            while (temp->left != nullptr) {
+                temp = temp->left;
+            }
+            node->unit = temp->unit; 
+            return removeHelper(node->right, temp->unit->getID());
+        }
+    }
 }
 
 void DroneTree::inOrder() const { inOrderHelper(root); cout << endl; }
