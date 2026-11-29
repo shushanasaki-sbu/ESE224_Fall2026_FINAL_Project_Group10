@@ -30,7 +30,6 @@ bool DroneTree::insert(DeliveryUnit* u)
 
 bool DroneTree::insertHelper(TreeNode*& node, DeliveryUnit* u)
 {
-    // TODO: smaller IDs left, larger right; false on a duplicate
     if (node == nullptr) {
         node = new TreeNode{u, nullptr, nullptr};
         return true;
@@ -54,7 +53,6 @@ DeliveryUnit* DroneTree::search(int id, int& comparisons) const
 
 DeliveryUnit* DroneTree::searchHelper(TreeNode* node, int id, int& comparisons) const
 {
-    // TODO: one comparison per node examined
     if (node == nullptr) {
         return nullptr;
     }
@@ -78,7 +76,6 @@ bool DroneTree::remove(int id)
 
 bool DroneTree::removeHelper(TreeNode*& node, int id)
 {
-    // TODO: three cases; two children -> in-order successor
     if (node == nullptr) {
         return false;
     }
@@ -118,7 +115,6 @@ void DroneTree::preOrder() const { preOrderHelper(root); cout << endl; }
 void DroneTree::postOrder() const { postOrderHelper(root); cout << endl; }
 
 void DroneTree::inOrderHelper(TreeNode* node) const { 
-    /* TODO */ 
     if (node) {
         inOrderHelper(node->left);
         cout << node->unit->getID() << " ";
@@ -126,7 +122,6 @@ void DroneTree::inOrderHelper(TreeNode* node) const {
     }
 }
 void DroneTree::preOrderHelper(TreeNode* node) const { 
-    /* TODO */ 
     if (node) {
         cout << node->unit->getID() << " ";
         preOrderHelper(node->left);
@@ -134,7 +129,6 @@ void DroneTree::preOrderHelper(TreeNode* node) const {
     }
 }
 void DroneTree::postOrderHelper(TreeNode* node) const { 
-    /* TODO */ 
     if (node) {
         postOrderHelper(node->left);
         postOrderHelper(node->right);
@@ -146,7 +140,6 @@ int DroneTree::height() const { return heightHelper(root); }
 
 int DroneTree::heightHelper(TreeNode* node) const
 {
-    // TODO: empty tree 0, one node 1
     if (node == nullptr) {
         return 0;
     }
@@ -156,3 +149,5 @@ int DroneTree::heightHelper(TreeNode* node) const
 }
 
 int DroneTree::size() const { return count; }
+
+// Bonus
