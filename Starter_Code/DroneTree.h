@@ -1,6 +1,6 @@
 // DroneTree.h
 // ESE 224 Fall 2026 Final Project (Part II) starter code
-// Team members: TODO
+// Team members: Katie, Yangzoom, Shushana
 
 #ifndef DRONETREE_H
 #define DRONETREE_H
@@ -31,6 +31,11 @@ private:
     int heightHelper(TreeNode* node) const;
     void destroy(TreeNode* node);
 
+    // Bonus 
+    int countNodes(TreeNode* cur) const;
+    void collectInOrder(TreeNode* cur, DeliveryUnit** arr, int& idx) const;
+    TreeNode* buildBalancedHelper(DeliveryUnit** arr, int left, int right);
+
 public:
     DroneTree();
     ~DroneTree();
@@ -45,6 +50,9 @@ public:
     void postOrder() const;
     int height() const;                                // empty tree = 0, one node = 1
     int size() const;
+
+    // Bonus
+    void rebuildBalanced();
 };
 
 #endif

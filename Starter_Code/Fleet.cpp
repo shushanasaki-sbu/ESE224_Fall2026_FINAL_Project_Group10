@@ -16,7 +16,6 @@ Fleet::Fleet() : head(nullptr), count(0) {}
 
 Fleet::~Fleet()
 {
-    // TODO: delete every node AND every unit (the Fleet owns the units)
     UnitNode* curr=head;
     while (curr){
         UnitNode* next = curr->next;
@@ -32,7 +31,6 @@ Fleet::~Fleet()
 // ---------- Linked list ----------
 bool Fleet::addUnit(DeliveryUnit* u)
 {
-    // TODO: sorted insert by ID and insert into 'index'; on a duplicate ID print a message, delete u, return false
     int id = u->getID(); //get the ID of the unit 
     if (findQuiet(id)){
         cout << "Duplicate ID: " << id << endl;
@@ -61,7 +59,6 @@ bool Fleet::addUnit(DeliveryUnit* u)
 
 bool Fleet::removeUnit(int id)
 {
-    // TODO: unlink, remove from 'index', delete the unit and the node
     UnitNode* prev = nullptr;
     UnitNode* curr = head;
     while (curr && curr->unit->getID() < id){
@@ -88,7 +85,6 @@ bool Fleet::removeUnit(int id)
 
 DeliveryUnit* Fleet::findQuiet(int id) const
 {
-    // TODO: list lookup without printing (used by addUnit and undo)
     for (UnitNode* curr = head; curr; curr = curr->next){
         if (curr->unit->getID() == id){
             return curr->unit;
@@ -99,7 +95,6 @@ DeliveryUnit* Fleet::findQuiet(int id) const
 
 DeliveryUnit* Fleet::findByID(int id) const
 {
-    // TODO: one comparison per node examined; stop at the first larger ID; print the count
     int comparisons = 0;
     DeliveryUnit* result = nullptr;
 
@@ -122,7 +117,6 @@ DeliveryUnit* Fleet::findByID(int id) const
 
 DeliveryUnit* Fleet::searchTree(int id) const
 {
-    // TODO: index.search(...) and print the count
     int comparisons = 0;
     DeliveryUnit* result = index.search(id, comparisons);
     if (result){
@@ -138,7 +132,6 @@ DeliveryUnit* Fleet::searchTree(int id) const
 int Fleet::getSize() const { return count; }
 
 void Fleet::displayAll() const {
-    /* TODO */ 
     if (head == nullptr) {
         cout << "Fleet is empty." << endl;
         return;
@@ -150,7 +143,6 @@ void Fleet::displayAll() const {
 
 void Fleet::displayTree() const
 {
-    // TODO: in-order, pre-order, post-order, and height
     cout << "In-order: ";
     index.inOrder();
     cout << "Pre-order: ";
@@ -162,10 +154,6 @@ void Fleet::displayTree() const
 }
 
 void Fleet::countByStatus() const { 
-    /* TODO 
-    Number of units of each type, of each status, the average
-    battery, and the sizes of the pending queue, retry queue, and history stack.
-    */ 
     const int K =32;
     string model[K], status[K];
     int modelCount[K] = {0}, statusCount[K] = {0};
@@ -228,7 +216,6 @@ void Fleet::countByStatus() const {
 }
 
 void Fleet::writeFleetToFile(const string& filename) const { 
-    /* TODO */ 
     ofstream out(filename);
     if (!out) {
         cerr << "Error opening file: " << filename << endl;
@@ -251,7 +238,6 @@ void Fleet::writeFleetToFile(const string& filename) const {
 
 // ---------- Dispatch center ----------
 DeliveryUnit* Fleet::findNearestAvailable(int x, int y, double weight) const{
-    // TODO: closest unit that canDeliver; a tie goes to the smaller ID
     DeliveryUnit* nearest = nullptr;
     double distance =0;
 
@@ -278,7 +264,6 @@ void Fleet::appendLog(const string& logFile, const string& line) const
 
 int Fleet::loadOrders(const string& orderFile, const string& logFile)
 {
-    // TODO: enqueue every order into 'pending' in file order; start a new, empty log file
     ifstream in(orderFile);
     if (!in) {
         cerr << "Error opening order file: " << orderFile << endl;
@@ -306,7 +291,6 @@ int Fleet::loadOrders(const string& orderFile, const string& logFile)
 
 void Fleet::processPending(const string& logFile)
 {
-    // TODO: dequeue until empty; dispatch (push a DispatchRecord first) or move to 'retry'; log each line and a summary
     int dispatched = 0;
     int retried = 0;
     Order order;
@@ -342,7 +326,6 @@ void Fleet::processPending(const string& logFile)
 
 bool Fleet::undoLastDispatch(const string& logFile)
 {
-    // TODO: pop the last record, undoDelivery on that unit, move the order to 'retry'
     if (history.isEmpty()) {
         appendLog(logFile, "Nothing to undo.");
         return false;
@@ -365,7 +348,6 @@ bool Fleet::undoLastDispatch(const string& logFile)
 
 int Fleet::rechargeAll(const string& logFile)
 {
-    // TODO: every CHARGING unit -> battery 100, IDLE
     int recharged = 0;
     for (UnitNode* curr = head; curr; curr = curr->next) {
         if (curr->unit->getStatus() == "CHARGING") {
@@ -380,7 +362,6 @@ int Fleet::rechargeAll(const string& logFile)
 
 void Fleet::retryFailed(const string& logFile)
 {
-    // TODO: move every order from 'retry' to 'pending' (keep the order), then processPending
     Order order;
     while (!retry.isEmpty()) {
         retry.dequeue(order);
