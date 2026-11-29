@@ -1,0 +1,26 @@
+Dispatched order to unit ID: 883
+Dispatched order to unit ID: 348
+Dispatched order to unit ID: 538
+Dispatched order to unit ID: 322
+Dispatched order to unit ID: 497
+Order 5006: no available unit, moved to retry queue.
+Dispatched order to unit ID: 924
+Dispatched order to unit ID: 497
+Dispatched order to unit ID: 800
+Order 5010: no available unit, moved to retry queue.
+Order 5011: no available unit, moved to retry queue.
+Dispatched order to unit ID: 663
+Order 5013: no available unit, moved to retry queue.
+Dispatched order to unit ID: 739
+Dispatched order to unit ID: 739
+Dispatched order to unit ID: 497
+Dispatched order to unit ID: 544
+Dispatched order to unit ID: 663
+Dispatched order to unit ID: 538
+Summary: 15 orders dispatched, 4 orders moved to retry queue.
+Recharged 2 units.
+Dispatched order to unit ID: 497
+Order 5010: no available unit, moved to retry queue.
+Order 5011: no available unit, moved to retry queue.
+Dispatched order to unit ID: 497
+Summary: 2 orders dispatched, 2 orders moved to retry queue.

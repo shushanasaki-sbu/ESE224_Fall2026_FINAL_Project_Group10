@@ -151,3 +151,46 @@ int DroneTree::heightHelper(TreeNode* node) const
 int DroneTree::size() const { return count; }
 
 // Bonus
+
+int DroneTree::countNodes(TreeNode* cur) const
+{
+    if (cur == nullptr) return 0;
+    return 1 + countNodes(cur->left)+ countNodes(cur->right);
+}
+
+void DroneTree::collectInOrder(TreeNode* cur, DeliveryUnit** arr, int& idx) const
+{
+    if (cur == nullptr) return;
+    collectInOrder(cur->left, arr, idx);
+    arr[idx++] = cur-> unit;
+    collectInOrder(cur->right, arr, idx);
+}
+
+DroneTree::TreeNode* DroneTree::buildBalancedHelper(DeliveryUnit** arr, int left, int right)
+{
+    if (left > right) return nullptr;
+
+    int mid = left + (right - left) /2;
+    TreeNode* node = new TreeNode{arr[mid], nullptr, nullptr};
+    node->left = buildBalancedHelper(arr, left, mid - 1);
+    node->right = buildBalancedHelper(arr, mid + 1, right);
+    return node;
+}
+
+void DroneTree::rebuildBalanced()
+{
+    int n = countNodes(root);
+    if (n <= 1) {
+        return;
+    }
+
+    DeliveryUnit** sortedUnits = new DeliveryUnit*[n];
+    int idx = 0;
+    collectInOrder(root, sortedUnits, idx);
+
+    destroy(root);
+    root = buildBalancedHelper(sortedUnits, 0, n - 1);
+    count = n;
+
+    delete[] sortedUnits;
+}

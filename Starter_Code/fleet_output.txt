@@ -1,0 +1,17 @@
+D Drift 112 Falcon 77.30 5.00 1 28 IDLE 0
+D Titan 229 Falcon 90.70 5.00 6 17 IDLE 0
+D Cosmo 322 Condor 54.07 10.00 29 11 IDLE 1
+D Lumen 348 Condor 32.50 10.00 30 22 IDLE 1
+H Brutus 497 Hauler 30.14 22.00 3 10 IDLE 5
+D Flare 535 Falcon 73.10 5.00 11 6 IDLE 0
+D Zephyr 538 Condor 49.68 10.00 9 25 IDLE 2
+D Nova 544 Kestrel 49.18 2.00 1 10 IDLE 1
+D Solar 644 Falcon 61.70 5.00 7 14 IDLE 0
+D Ember 663 Condor 42.38 10.00 25 30 IDLE 2
+D Vector 725 Falcon 100.00 5.00 25 12 IDLE 0
+H Colossus 739 Hauler 52.39 25.00 17 1 IDLE 2
+D Cinder 798 Falcon 38.90 5.00 17 28 IDLE 0
+D Flash 800 Condor 52.61 10.00 1 21 IDLE 1
+D Shadow 883 Condor 71.10 10.00 20 8 IDLE 1
+D Hawk 924 Condor 68.84 10.00 19 15 IDLE 1
+D Orbit 987 Kestrel 45.80 2.00 14 27 IDLE 0
