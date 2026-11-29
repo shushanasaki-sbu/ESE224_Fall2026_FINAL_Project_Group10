@@ -208,13 +208,14 @@ int main()
                 break;
             }
 
-            bool valid = unit->setName(name) &&
-                         unit->setID(id) &&
-                         unit->setModel(model) &&
-                         unit->setBattery(battery) &&
-                         unit->setMaxPayload(maxPayload) &&
-                         unit->setPosition(x, y) &&
-                         unit->setStatus(status);
+           unit->setName(name);
+           bool valid = unit->setID(id) &&
+                unit->setModel(model) &&
+                unit->setBattery(battery) &&
+                unit->setMaxPayload(maxPayload) &&
+                unit->setPosition(0, x) &&
+                unit->setPosition(1, y) &&
+                 unit->setStatus(status);
 
             if (!valid)
             {
