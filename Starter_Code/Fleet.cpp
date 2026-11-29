@@ -113,9 +113,9 @@ DeliveryUnit* Fleet::findByID(int id) const
         }
     }
     if (result){
-        cout << "Found unit with ID: " << id << " after " << comparisons << " comparisons." << endl;
+        cout << "Linked list search Found ID: " << id << " after " << comparisons << " comparisons." << endl;
     } else {
-        cout << "Unit with ID: " << id << " not found after " << comparisons << " comparisons." << endl;
+        cout << "Linked list search with ID: " << id << " not found after " << comparisons << " comparisons." << endl;
     }
     return result;
 }
@@ -126,9 +126,9 @@ DeliveryUnit* Fleet::searchTree(int id) const
     int comparisons = 0;
     DeliveryUnit* result = index.search(id, comparisons);
     if (result){
-        cout << "Found unit with ID: " << id << " after " << comparisons << " comparisons." << endl;
+        cout << "BST search Found ID: " << id << " after " << comparisons << " comparisons." << endl;
     } else {
-        cout << "Unit with ID: " << id << " not found after " << comparisons << " comparisons." << endl;
+        cout << "BST search unit with ID: " << id << " not found after " << comparisons << " comparisons." << endl;
     }
     return result;
 
