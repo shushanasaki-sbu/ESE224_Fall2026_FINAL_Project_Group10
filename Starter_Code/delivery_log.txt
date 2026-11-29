@@ -18,9 +18,13 @@ Dispatched order to unit ID: 544
 Dispatched order to unit ID: 663
 Dispatched order to unit ID: 538
 Summary: 15 orders dispatched, 4 orders moved to retry queue.
+Undid last dispatch for unit ID: 538, order moved to retry queue.
+Undid last dispatch for unit ID: 663, order moved to retry queue.
 Recharged 2 units.
 Dispatched order to unit ID: 497
 Order 5010: no available unit, moved to retry queue.
 Order 5011: no available unit, moved to retry queue.
 Dispatched order to unit ID: 497
-Summary: 2 orders dispatched, 2 orders moved to retry queue.
+Dispatched order to unit ID: 538
+Dispatched order to unit ID: 663
+Summary: 4 orders dispatched, 2 orders moved to retry queue.
