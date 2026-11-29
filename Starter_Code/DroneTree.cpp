@@ -117,16 +117,42 @@ void DroneTree::inOrder() const { inOrderHelper(root); cout << endl; }
 void DroneTree::preOrder() const { preOrderHelper(root); cout << endl; }
 void DroneTree::postOrder() const { postOrderHelper(root); cout << endl; }
 
-void DroneTree::inOrderHelper(TreeNode* node) const { /* TODO */ }
-void DroneTree::preOrderHelper(TreeNode* node) const { /* TODO */ }
-void DroneTree::postOrderHelper(TreeNode* node) const { /* TODO */ }
+void DroneTree::inOrderHelper(TreeNode* node) const { 
+    /* TODO */ 
+    if (node) {
+        inOrderHelper(node->left);
+        cout << node->unit->getID() << " ";
+        inOrderHelper(node->right);
+    }
+}
+void DroneTree::preOrderHelper(TreeNode* node) const { 
+    /* TODO */ 
+    if (node) {
+        cout << node->unit->getID() << " ";
+        preOrderHelper(node->left);
+        preOrderHelper(node->right);
+    }
+}
+void DroneTree::postOrderHelper(TreeNode* node) const { 
+    /* TODO */ 
+    if (node) {
+        postOrderHelper(node->left);
+        postOrderHelper(node->right);
+        cout << node->unit->getID() << " ";
+    }
+}
 
 int DroneTree::height() const { return heightHelper(root); }
 
 int DroneTree::heightHelper(TreeNode* node) const
 {
     // TODO: empty tree 0, one node 1
-    return 0;
+    if (node == nullptr) {
+        return 0;
+    }
+    int leftHeight = heightHelper(node->left);
+    int rightHeight = heightHelper(node->right);
+    return 1 +(1>rightHeight? leftHeight:rightHeight);
 }
 
 int DroneTree::size() const { return count; }
