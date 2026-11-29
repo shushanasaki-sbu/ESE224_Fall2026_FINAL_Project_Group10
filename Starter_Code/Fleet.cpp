@@ -16,6 +16,7 @@ Fleet::Fleet() : head(nullptr), count(0) {}
 
 Fleet::~Fleet()
 {
+    UnitNode* curr=head;
     while (curr){
         UnitNode* next = curr->next;
         delete curr->unit; // delete the unit
