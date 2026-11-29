@@ -149,7 +149,7 @@ void Fleet::displayTree() const
     index.preOrder();
     cout << "Post-order: ";
     index.postOrder();
-    cout << "Height: " << index.height() << endl;
+    cout << "Height: " << index.height() << " units: " << index.size() << endl;
     
 }
 

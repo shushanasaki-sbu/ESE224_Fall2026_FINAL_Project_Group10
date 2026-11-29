@@ -145,7 +145,7 @@ int DroneTree::heightHelper(TreeNode* node) const
     }
     int leftHeight = heightHelper(node->left);
     int rightHeight = heightHelper(node->right);
-    return 1 +(1>rightHeight? leftHeight:rightHeight);
+    return 1 +(leftHeight>rightHeight? leftHeight:rightHeight);
 }
 
 int DroneTree::size() const { return count; }
