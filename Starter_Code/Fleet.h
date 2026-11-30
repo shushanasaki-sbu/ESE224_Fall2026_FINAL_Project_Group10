@@ -62,6 +62,9 @@ public:
     int pendingCount() const;
     int retryCount() const;
     int historyCount() const;
+
+    //bonus 1
+    void rebuildTree();
 };
 
 #endif

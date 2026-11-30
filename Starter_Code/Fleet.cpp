@@ -414,3 +414,12 @@ void Fleet::retryFailed(const string& logFile)
 int Fleet::pendingCount() const { return pending.size(); }
 int Fleet::retryCount() const { return retry.size(); }
 int Fleet::historyCount() const { return history.size(); }
+
+//bonus 1
+void Fleet::rebuildTree()
+{
+    int before = index.height();
+    index.rebuildBalanced();
+    int after = index.height();
+    cout << "Tree rebalanced: height changed from " << before << " to " << after << "." << endl;
+}
