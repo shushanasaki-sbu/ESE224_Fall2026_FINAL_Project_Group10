@@ -17,6 +17,12 @@ struct Order
     double weight;
 };
 
+inline bool operator<(const Order& a, const Order& b)
+{
+    if (a.weight != b.weight) return a.weight < b.weight;
+    return a.orderID > b.orderID;
+}
+
 // Everything needed to undo one dispatch
 struct DispatchRecord
 {
@@ -27,5 +33,6 @@ struct DispatchRecord
     int oldY;
     string oldStatus;
 };
+
 
 #endif

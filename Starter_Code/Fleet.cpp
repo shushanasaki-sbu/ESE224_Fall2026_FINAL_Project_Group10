@@ -324,6 +324,46 @@ void Fleet::processPending(const string& logFile)
 
 }
 
+void Fleet::processPendingPriority(const string& logFile)
+{
+    PriorityQueue<Order> heap;
+    Order order;
+
+    while (!pending.isEmpty()) {          // move every pending order into the heap
+        pending.dequeue(order);
+        heap.push(order);
+    }
+
+    appendLog(logFile, "Processing pending orders by priority (heaviest first).");
+    int dispatched = 0, failed = 0;
+
+    while (heap.pop(order)) {             // largest weight comes out first
+        DeliveryUnit* unit = findNearestAvailable(order.x, order.y, order.weight);
+
+        if (unit) {
+            DispatchRecord record;
+            record.order      = order;
+            record.unitID     = unit->getID();
+            record.oldBattery = unit->getBattery();
+            record.oldX       = unit->getPosition(0);
+            record.oldY       = unit->getPosition(1);
+            record.oldStatus  = unit->getStatus();
+            history.push(record);
+
+            unit->completeDelivery(order.x, order.y, order.weight);
+            dispatched++;
+            appendLog(logFile, "Dispatched order to unit ID: " + to_string(unit->getID()));
+        } else {
+            retry.enqueue(order);
+            failed++;
+            appendLog(logFile, "Order " + to_string(order.orderID) + ": no available unit, moved to retry queue.");
+        }
+    }
+
+    appendLog(logFile, "Priority summary: " + to_string(dispatched) + " orders dispatched, "
+              + to_string(failed) + " orders moved to retry queue.");
+}
+
 bool Fleet::undoLastDispatch(const string& logFile)
 {
     if (history.isEmpty()) {

@@ -105,6 +105,7 @@ void showMenu()
          << "11. Retry failed orders" << endl
          << "12. Fleet status summary" << endl
          << "13. Write fleet to file" << endl
+         << "15. Process pending Priority orders" << endl
          << " 0. Quit" << endl;
 }
 
@@ -290,6 +291,11 @@ int main()
             break;
         case 13:
             fleet.writeFleetToFile(FLEET_OUTPUT_FILE);
+            break;
+        case 14:
+            
+        case 15:
+            fleet.processPendingPriority(LOG_FILE);
             break;
         case 0:
             cout << "Goodbye!" << endl;

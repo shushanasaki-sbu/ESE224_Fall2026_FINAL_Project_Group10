@@ -10,6 +10,7 @@
 #include "Order.h"
 #include "Queue.h"
 #include "Stack.h"
+#include "PriorityQueue.h"
 #include <string>
 using namespace std;
 
@@ -54,6 +55,7 @@ public:
     DeliveryUnit* findNearestAvailable(int x, int y, double weight) const;
     int loadOrders(const string& orderFile, const string& logFile);   // fills 'pending', starts a new log
     void processPending(const string& logFile);
+    void processPendingPriority(const string& logFile);
     bool undoLastDispatch(const string& logFile);
     int rechargeAll(const string& logFile);
     void retryFailed(const string& logFile);
